@@ -10,7 +10,7 @@ function ProdutoCard({ produto }) {
 
   return (
     <article className="produto-card">
-      <img src={produto.imagem} alt={produto.nome} />
+      <img src={produto.imagem} alt={produto.nome} className={produto.imagem.includes("teclado.avif") ? "produto-card-img--teclado" : produto.imagem.includes("mouse.avif") ? "produto-card-img--mouse" : produto.imagem.includes("headset-aw.avif") ? "produto-card-img--headset" : produto.imagem.includes("monitor.avif") ? "produto-card-img--monitor" : produto.imagem.includes("webcam.avif") ? "produto-card-img--webcam" : produto.imagem.includes("caixa-som.avif") ? "produto-card-img--caixa-som" : produto.imagem.includes("ssd.png") ? "produto-card-img--ssd" : produto.imagem.includes("notebook.avif") ? "produto-card-img--notebook" : produto.imagem.includes("microfone-usb.avif") ? "produto-card-img--microfone" : produto.imagem.includes("mouse-pad.png") ? "produto-card-img--mouse-pad" : produto.imagem.includes("suporte-monitor.avif") ? "produto-card-img--suporte-monitor" : produto.imagem.includes("hub-usb.avif") ? "produto-card-img--hub-usb" : ""} />
 
       <div className="produto-card-info">
         <span>{produto.categoria}</span>

@@ -63,13 +63,13 @@ a {
 h1,
 h2,
 p {
-  margin-top: 0;
+  margin-top: 5;
 }
 
 h1 {
   margin-bottom: 8px;
-  font-size: clamp(2rem, 5vw, 3rem);
-  line-height: 1.05;
+  font-size: clamp(1rem, 2vw, 1.3rem);
+  line-height: 1.2;
 }
 
 .subtitle {
@@ -125,6 +125,13 @@ h1 {
   flex-direction: column;
   gap: 5px;
   text-align: right;
+}
+
+.cart-item__quantity>div {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
 }
 
 .summary-card {
@@ -369,7 +376,7 @@ input:focus-visible,
   overflow: hidden;
   border: 1px solid #e5e7eb;
   border-radius: 16px;
-  background: #fff;
+  background: #F8FAFC;
   box-shadow: 0 6px 20px rgba(23, 32, 51, 0.06);
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
@@ -384,7 +391,7 @@ input:focus-visible,
   width: 100%;
   aspect-ratio: 4 / 3;
   object-fit: cover;
-  background: #f2f4f7;
+  background: #f5f6f7;
 }
 
 .produto-card-info {
@@ -402,8 +409,15 @@ input:focus-visible,
   font-weight: 700;
 }
 
+/* .produto-card-info h2 {
+  margin: 0;
+  font-size: 1.1rem;
+  line-height: 1.4;
+} */
+
 .produto-card-info h2 {
   margin: 0;
+  min-height: 3.08rem;
   font-size: 1.1rem;
   line-height: 1.4;
 }
@@ -539,6 +553,9 @@ input:focus-visible,
 ======================================== */
 
 .site-header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
   width: 100%;
   background: #ffffff;
   border-bottom: 1px solid #e5e7eb;
@@ -660,4 +677,154 @@ input:focus-visible,
     text-align: center;
     padding: 22px 16px;
   }
+}
+
+/* Alinha os botões de compra na base dos cards */
+.produto-card-info button {
+  margin-top: auto;
+}
+
+/* ========================================
+   BOTÃO REMOVER
+======================================== */
+
+/* Botão Remover do carrinho */
+.cart-item>button {
+  padding: 10px 16px;
+  color: #DC2626;
+  background: #FEF2F2;
+  border: 1px solid #FECACA;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.cart-item>button:hover {
+  background: #FEE2E2;
+}
+
+/* ========================================
+   DETALHES PRODUTOS
+======================================== */
+/* Página de detalhes do produto */
+.produto-detalhes section {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 40px;
+  margin-top: 24px;
+}
+
+.produto-detalhes section img {
+  display: block;
+  width: 100%;
+  max-width: 480px;
+  max-height: 420px;
+  height: auto;
+  object-fit: contain;
+  margin: 0 auto;
+  border-radius: 12px;
+  background: #ededf1;
+}
+
+@media (max-width: 760px) {
+  .produto-detalhes section {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .produto-detalhes section img {
+    max-width: 100%;
+    max-height: 320px;
+  }
+}
+
+/* ========================================
+   DIMENSÕES IMAGENS
+======================================== */
+
+
+/* Reduz somente a imagem do teclado, preservando o fundo */
+.produto-card img.produto-card-img--teclado {
+  object-fit: contain;
+  padding: 10px;
+  box-sizing: border-box;
+}
+
+/* Redução individual da imagem do mouse */
+.produto-card img.produto-card-img--mouse {
+  object-fit: contain;
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+/* Redução individual da imagem do headset */
+.produto-card img.produto-card-img--headset {
+  object-fit: contain;
+  padding: 25px;
+  box-sizing: border-box;
+}
+
+/* Redução individual da imagem do monitor */
+.produto-card img.produto-card-img--monitor {
+  object-fit: contain;
+  padding: 25px;
+  box-sizing: border-box;
+}
+
+/* Redução individual da imagem da webcam */
+.produto-card img.produto-card-img--webcam {
+  object-fit: contain;
+  padding: 25px;
+  box-sizing: border-box;
+}
+
+/* Redução individual da imagem da caixa de som */
+.produto-card img.produto-card-img--caixa-som {
+  object-fit: contain;
+  padding: 25px;
+  box-sizing: border-box;
+}
+
+/* Redução individual da imagem do SSD */
+.produto-card img.produto-card-img--ssd {
+  object-fit: contain;
+  padding: 0px;
+  box-sizing: border-box;
+}
+
+/* Redução individual da imagem do notebook */
+.produto-card img.produto-card-img--notebook {
+  object-fit: contain;
+  padding: 25px;
+  box-sizing: border-box;
+}
+
+/* Redução individual da imagem do microfone */
+.produto-card img.produto-card-img--microfone {
+  object-fit: contain;
+  padding: 25px;
+  box-sizing: border-box;
+}
+
+/* Redução individual da imagem do mouse pad */
+.produto-card img.produto-card-img--mouse-pad {
+  object-fit: contain;
+  padding: 25px;
+  box-sizing: border-box;
+}
+
+/* Redução individual da imagem do suporte de monitor */
+.produto-card img.produto-card-img--suporte-monitor {
+  object-fit: contain;
+  padding: 25px;
+  box-sizing: border-box;
+}
+
+/* Redução individual da imagem do hub USB */
+.produto-card img.produto-card-img--hub-usb {
+  object-fit: contain;
+  padding: 25px;
+  box-sizing: border-box;
 }

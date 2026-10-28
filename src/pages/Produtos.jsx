@@ -42,7 +42,7 @@ function Produtos() {
   }
 
   return (
-    <main>
+    <main className="container">
       <h1>Nosso Catálogo de Produtos</h1>
 
       <div className="barra-pesquisa">

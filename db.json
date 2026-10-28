@@ -6,7 +6,7 @@
       "descricao": "Teclado mecânico com iluminação RGB e switches de alta precisão.",
       "preco": 249.9,
       "categoria": "Periféricos",
-      "imagem": "https://placehold.co/600x400?text=Teclado",
+      "imagem": "/img/teclado.avif",
       "estoque": 15
     },
     {
@@ -15,7 +15,7 @@
       "descricao": "Mouse gamer com sensor óptico de alta precisão.",
       "preco": 159.9,
       "categoria": "Periféricos",
-      "imagem": "https://placehold.co/600x400?text=Mouse",
+      "imagem": "/img/mouse.avif",
       "estoque": 20
     },
     {
@@ -24,7 +24,7 @@
       "descricao": "Headset sem fio com microfone integrado e som estéreo.",
       "preco": 299.9,
       "categoria": "Áudio",
-      "imagem": "https://placehold.co/600x400?text=Headset",
+      "imagem": "/img/headset-aw.avif",
       "estoque": 10
     },
     {
@@ -33,7 +33,7 @@
       "descricao": "Monitor Full HD para trabalho, estudo e entretenimento.",
       "preco": 899.9,
       "categoria": "Monitores",
-      "imagem": "https://placehold.co/600x400/png?text=Monitor+LED",
+      "imagem": "/img/monitor.avif",
       "estoque": 8
     },
     {
@@ -42,7 +42,7 @@
       "descricao": "Webcam com resolução Full HD e microfone embutido.",
       "preco": 219.9,
       "categoria": "Periféricos",
-      "imagem": "https://placehold.co/600x400?text=Webcam",
+      "imagem": "/img/webcam.avif",
       "estoque": 12
     },
     {
@@ -51,7 +51,7 @@
       "descricao": "Caixa de som portátil com conexão Bluetooth.",
       "preco": 189.9,
       "categoria": "Áudio",
-      "imagem": "https://placehold.co/600x400/png?text=Caixa+de+Som",
+      "imagem": "/img/caixa-som.avif",
       "estoque": 18
     },
     {
@@ -60,7 +60,7 @@
       "descricao": "Unidade de armazenamento SSD de 1TB.",
       "preco": 459.9,
       "categoria": "Armazenamento",
-      "imagem": "https://placehold.co/600x400?text=SSD",
+      "imagem": "/img/ssd.png",
       "estoque": 9
     },
     {
@@ -69,7 +69,7 @@
       "descricao": "Notebook para produtividade, estudos e uso diário.",
       "preco": 3499.9,
       "categoria": "Computadores",
-      "imagem": "https://placehold.co/600x400?text=Notebook",
+      "imagem": "/img/notebook.avif",
       "estoque": 5
     },
     {
@@ -78,7 +78,7 @@
       "descricao": "Microfone USB para reuniões, gravações e transmissões.",
       "preco": 279.9,
       "categoria": "Áudio",
-      "imagem": "https://placehold.co/600x400?text=Microfone",
+      "imagem": "/img/microfone-usb.avif",
       "estoque": 14
     },
     {
@@ -87,7 +87,7 @@
       "descricao": "Mousepad de superfície ampla e antiderrapante.",
       "preco": 79.9,
       "categoria": "Periféricos",
-      "imagem": "https://placehold.co/600x400?text=Mousepad",
+      "imagem": "/img/mouse-pad.png",
       "estoque": 25
     },
     {
@@ -96,7 +96,7 @@
       "descricao": "Suporte ergonômico ajustável para notebook.",
       "preco": 119.9,
       "categoria": "Acessórios",
-      "imagem": "https://placehold.co/600x400?text=Suporte",
+      "imagem": "/img/suporte-monitor.avif",
       "estoque": 16
     },
     {
@@ -105,7 +105,7 @@
       "descricao": "Adaptador USB-C com múltiplas portas de conexão.",
       "preco": 139.9,
       "categoria": "Acessórios",
-      "imagem": "https://placehold.co/600x400?text=Hub+USB",
+      "imagem": "/img/hub-usb.avif",
       "estoque": 11
     }
   ]
