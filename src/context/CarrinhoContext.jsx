@@ -1,3 +1,4 @@
+
 import { createContext, useContext, useState } from "react";
 
 const CarrinhoContext = createContext(null);
@@ -7,7 +8,9 @@ export function CarrinhoProvider({ children }) {
 
   function adicionarItem(produto) {
     setItens((itensAtuais) => {
-      const itemExistente = itensAtuais.find((item) => item.id === produto.id);
+      const itemExistente = itensAtuais.find(
+        (item) => item.id === produto.id
+      );
 
       if (itemExistente) {
         if (itemExistente.quantidade >= produto.estoque) {
@@ -17,7 +20,7 @@ export function CarrinhoProvider({ children }) {
         return itensAtuais.map((item) =>
           item.id === produto.id
             ? { ...item, quantidade: item.quantidade + 1 }
-            : item,
+            : item
         );
       }
 
@@ -35,15 +38,20 @@ export function CarrinhoProvider({ children }) {
         item.id === id
           ? {
               ...item,
-              quantidade: Math.min(item.estoque, Math.max(1, novaQuantidade)),
+              quantidade: Math.min(
+                item.estoque,
+                Math.max(1, novaQuantidade)
+              ),
             }
-          : item,
-      ),
+          : item
+      )
     );
   }
 
   function removerItem(id) {
-    setItens((itensAtuais) => itensAtuais.filter((item) => item.id !== id));
+    setItens((itensAtuais) =>
+      itensAtuais.filter((item) => item.id !== id)
+    );
   }
 
   function limparCarrinho() {
@@ -52,12 +60,12 @@ export function CarrinhoProvider({ children }) {
 
   const quantidadeTotal = itens.reduce(
     (total, item) => total + item.quantidade,
-    0,
+    0
   );
 
   const valorTotal = itens.reduce(
     (total, item) => total + item.preco * item.quantidade,
-    0,
+    0
   );
 
   return (
@@ -82,7 +90,7 @@ export function useCarrinho() {
 
   if (!contexto) {
     throw new Error(
-      "useCarrinho deve ser utilizado dentro de CarrinhoProvider.",
+      "useCarrinho deve ser utilizado dentro de CarrinhoProvider."
     );
   }
 

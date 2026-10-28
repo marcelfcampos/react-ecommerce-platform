@@ -3,9 +3,9 @@ import { useForm } from "react-hook-form";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
 
-import { produtos } from "../data/produtos";
 import ResumoCompra from "../components/ResumoCompra";
 import { usePagamento } from "../hooks/usePagamento";
+import { useCarrinho } from "../context/CarrinhoContext";
 
 import logo from "../assets/img/logo.svg";
 
@@ -31,6 +31,8 @@ const schema = z.object({
 
 function Pagamento() {
   const navigate = useNavigate();
+
+  const { itens } = useCarrinho();
   const { processando, processarCompra } = usePagamento();
 
   const {
@@ -53,6 +55,31 @@ function Pagamento() {
     navigate(aprovado ? "/sucesso" : "/falha", {
       replace: true,
     });
+  }
+
+  if (itens.length === 0) {
+    return (
+      <main className="page">
+        <div className="container">
+          <header className="header">
+            <img className="logo" src={logo} alt="Checkout React" />
+            <div>
+              <p className="eyebrow">PAGAMENTO</p>
+              <h1>Carrinho vazio</h1>
+              <p className="subtitle">
+                Adicione produtos antes de finalizar sua compra.
+              </p>
+            </div>
+          </header>
+
+          <section className="empty-cart">
+            <Link className="button button--primary" to="/produtos">
+              Ver produtos
+            </Link>
+          </section>
+        </div>
+      </main>
+    );
   }
 
   return (
@@ -83,7 +110,7 @@ function Pagamento() {
                 id="titular"
                 type="text"
                 autoComplete="cc-name"
-                placeholder="Ex.: Marcel Ferreira Campos"
+                placeholder="Ex.: Nome do titular"
                 aria-invalid={Boolean(errors.titular)}
                 aria-describedby={errors.titular ? "titular-error" : undefined}
                 {...register("titular")}
@@ -181,13 +208,13 @@ function Pagamento() {
             </button>
 
             {!processando && (
-              <Link className="back-link" to="/">
+              <Link className="back-link" to="/carrinho">
                 Voltar para o carrinho
               </Link>
             )}
           </form>
 
-          <ResumoCompra produtos={produtos} />
+          <ResumoCompra />
         </section>
       </div>
     </main>
