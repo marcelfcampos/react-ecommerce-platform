@@ -1,4 +1,5 @@
 
+import PropTypes from 'prop-types'
 import { useCarrinho } from '../context/CarrinhoContext'
 
 function formatarMoeda(valor) {
@@ -64,6 +65,19 @@ function ItemCarrinho({ produto }) {
       </button>
     </article>
   )
+}
+
+ItemCarrinho.propTypes = {
+  produto: PropTypes.shape({
+    id: PropTypes.oneOfType([
+      PropTypes.string,
+      PropTypes.number,
+    ]).isRequired,
+    nome: PropTypes.string.isRequired,
+    preco: PropTypes.number.isRequired,
+    quantidade: PropTypes.number.isRequired,
+    estoque: PropTypes.number.isRequired,
+  }).isRequired,
 }
 
 export default ItemCarrinho

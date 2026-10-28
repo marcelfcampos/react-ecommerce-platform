@@ -1,37 +1,32 @@
-import { useNavigate, Link } from "react-router-dom";
+
+import { useNavigate, Link, Navigate } from "react-router-dom";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
-
 import ResumoCompra from "../components/ResumoCompra";
 import { usePagamento } from "../hooks/usePagamento";
 import { useCarrinho } from "../context/CarrinhoContext";
-
 import logo from "../assets/img/logo.svg";
 
 const schema = z.object({
   titular: z.string().trim().min(1, "Informe o nome do titular."),
-
   cartao: z
     .string()
     .refine(
       (valor) => valor.replace(/\D/g, "").length === 16,
       "Informe um cartão com 16 dígitos.",
     ),
-
   validade: z
     .string()
     .regex(
       /^(0[1-9]|1[0-2])\/\d{2}$/,
       "Use o formato MM/AA e um mês entre 01 e 12.",
     ),
-
   cvv: z.string().regex(/^\d{3}$/, "O CVV deve conter 3 dígitos."),
 });
 
 function Pagamento() {
   const navigate = useNavigate();
-
   const { itens } = useCarrinho();
   const { processando, processarCompra } = usePagamento();
 
@@ -57,29 +52,9 @@ function Pagamento() {
     });
   }
 
+  // Impede o acesso ao pagamento quando o carrinho está vazio.
   if (itens.length === 0) {
-    return (
-      <main className="page">
-        <div className="container">
-          <header className="header">
-            <img className="logo" src={logo} alt="Checkout React" />
-            <div>
-              <p className="eyebrow">PAGAMENTO</p>
-              <h1>Carrinho vazio</h1>
-              <p className="subtitle">
-                Adicione produtos antes de finalizar sua compra.
-              </p>
-            </div>
-          </header>
-
-          <section className="empty-cart">
-            <Link className="button button--primary" to="/produtos">
-              Ver produtos
-            </Link>
-          </section>
-        </div>
-      </main>
-    );
+    return <Navigate to="/carrinho" replace />;
   }
 
   return (
@@ -112,7 +87,9 @@ function Pagamento() {
                 autoComplete="cc-name"
                 placeholder="Ex.: Nome do titular"
                 aria-invalid={Boolean(errors.titular)}
-                aria-describedby={errors.titular ? "titular-error" : undefined}
+                aria-describedby={
+                  errors.titular ? "titular-error" : undefined
+                }
                 {...register("titular")}
               />
 
@@ -134,7 +111,9 @@ function Pagamento() {
                 placeholder="0000 0000 0000 0000"
                 maxLength={19}
                 aria-invalid={Boolean(errors.cartao)}
-                aria-describedby={errors.cartao ? "cartao-error" : undefined}
+                aria-describedby={
+                  errors.cartao ? "cartao-error" : undefined
+                }
                 {...register("cartao")}
               />
 
@@ -181,7 +160,9 @@ function Pagamento() {
                   maxLength={3}
                   autoComplete="cc-csc"
                   aria-invalid={Boolean(errors.cvv)}
-                  aria-describedby={errors.cvv ? "cvv-error" : undefined}
+                  aria-describedby={
+                    errors.cvv ? "cvv-error" : undefined
+                  }
                   {...register("cvv")}
                 />
 
