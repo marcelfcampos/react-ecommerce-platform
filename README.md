@@ -73,27 +73,74 @@ As funcionalidades serão implementadas e validadas progressivamente durante o d
 ## Estrutura do Projeto
 
 ```
-react-ecommerce-platform/
+checkout-react-develop/
+│
 ├── public/
+│   └── img/
+│       ├── teclado.avif
+│       ├── mouse.avif
+│       ├── headset-aw.avif
+│       ├── monitor.avif
+│       ├── webcam.avif
+│       ├── caixa-som.avif
+│       ├── ssd.png
+│       ├── notebook.avif
+│       ├── microfone-usb.avif
+│       ├── mouse-pad.png
+│       ├── suporte-monitor.avif
+│       └── hub-usb.avif
+│
 ├── src/
+│   │
 │   ├── assets/
 │   │   ├── img/
+│   │   │   └── logo.svg
+│   │   │
 │   │   └── styles/
+│   │       └── index.css
+│   │
 │   ├── components/
-│   ├── contexts/
+│   │   ├── Header.jsx
+│   │   ├── Footer.jsx
+│   │   ├── Layout.jsx
+│   │   ├── ProdutoCard.jsx
+│   │   ├── ItemCarrinho.jsx
+│   │   └── ResumoCompra.jsx
+│   │
+│   ├── context/
+│   │   └── CarrinhoContext.jsx
+│   │
 │   ├── hooks/
+│   │   └── usePagamento.js
+│   │
 │   ├── pages/
+│   │   ├── Produtos.jsx
+│   │   ├── ProdutoDetalhes.jsx
+│   │   ├── Carrinho.jsx
+│   │   ├── Pagamento.jsx
+│   │   ├── Sucesso.jsx
+│   │   ├── Falha.jsx
+│   │   └── NotFound.jsx
+│   │
 │   ├── services/
-│   ├── data/
+│   │   └── produtosService.js
+│   │
 │   ├── utils/
+│   │   ├── filtrarProdutos.js
+│   │   ├── pagamento.js
+│   │   └── __tests__/
+│   │       ├── filtrarProdutos.test.js
+│   │       └── pagamento.test.js
+│   │
 │   ├── App.jsx
 │   └── main.jsx
+│
 ├── db.json
-├── .gitignore
 ├── index.html
 ├── package.json
 ├── package-lock.json
-└── vite.config.js
+├── vite.config.js
+└── README.md
 ```
 
 A estrutura acima representa a organização planejada para a evolução da aplicação.

@@ -1,0 +1,112 @@
+{
+  "produtos": [
+    {
+      "id": "1",
+      "nome": "Teclado Mecânico RGB",
+      "descricao": "Teclado mecânico com iluminação RGB e switches de alta precisão.",
+      "preco": 249.9,
+      "categoria": "Periféricos",
+      "imagem": "/img/teclado.avif",
+      "estoque": 15
+    },
+    {
+      "id": "2",
+      "nome": "Mouse Gamer Ergonômico",
+      "descricao": "Mouse gamer com sensor óptico de alta precisão.",
+      "preco": 159.9,
+      "categoria": "Periféricos",
+      "imagem": "/img/mouse.avif",
+      "estoque": 20
+    },
+    {
+      "id": "3",
+      "nome": "Headset Bluetooth",
+      "descricao": "Headset sem fio com microfone integrado e som estéreo.",
+      "preco": 299.9,
+      "categoria": "Áudio",
+      "imagem": "/img/headset-aw.avif",
+      "estoque": 10
+    },
+    {
+      "id": "4",
+      "nome": "Monitor LED 24 polegadas",
+      "descricao": "Monitor Full HD para trabalho, estudo e entretenimento.",
+      "preco": 899.9,
+      "categoria": "Monitores",
+      "imagem": "/img/monitor.avif",
+      "estoque": 8
+    },
+    {
+      "id": "5",
+      "nome": "Webcam Full HD",
+      "descricao": "Webcam com resolução Full HD e microfone embutido.",
+      "preco": 219.9,
+      "categoria": "Periféricos",
+      "imagem": "/img/webcam.avif",
+      "estoque": 12
+    },
+    {
+      "id": "6",
+      "nome": "Caixa de Som Bluetooth",
+      "descricao": "Caixa de som portátil com conexão Bluetooth.",
+      "preco": 189.9,
+      "categoria": "Áudio",
+      "imagem": "/img/caixa-som.avif",
+      "estoque": 18
+    },
+    {
+      "id": "7",
+      "nome": "SSD 1TB",
+      "descricao": "Unidade de armazenamento SSD de 1TB.",
+      "preco": 459.9,
+      "categoria": "Armazenamento",
+      "imagem": "/img/ssd.png",
+      "estoque": 9
+    },
+    {
+      "id": "8",
+      "nome": "Notebook 15 polegadas",
+      "descricao": "Notebook para produtividade, estudos e uso diário.",
+      "preco": 3499.9,
+      "categoria": "Computadores",
+      "imagem": "/img/notebook.avif",
+      "estoque": 5
+    },
+    {
+      "id": "9",
+      "nome": "Microfone USB",
+      "descricao": "Microfone USB para reuniões, gravações e transmissões.",
+      "preco": 279.9,
+      "categoria": "Áudio",
+      "imagem": "/img/microfone-usb.avif",
+      "estoque": 14
+    },
+    {
+      "id": "10",
+      "nome": "Mousepad Gamer",
+      "descricao": "Mousepad de superfície ampla e antiderrapante.",
+      "preco": 79.9,
+      "categoria": "Periféricos",
+      "imagem": "/img/mouse-pad.png",
+      "estoque": 25
+    },
+    {
+      "id": "11",
+      "nome": "Suporte para Notebook",
+      "descricao": "Suporte ergonômico ajustável para notebook.",
+      "preco": 119.9,
+      "categoria": "Acessórios",
+      "imagem": "/img/suporte-monitor.avif",
+      "estoque": 16
+    },
+    {
+      "id": "12",
+      "nome": "Hub USB-C",
+      "descricao": "Adaptador USB-C com múltiplas portas de conexão.",
+      "preco": 139.9,
+      "categoria": "Acessórios",
+      "imagem": "/img/hub-usb.avif",
+      "estoque": 11
+    }
+  ]
+}
