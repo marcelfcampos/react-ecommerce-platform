@@ -1,7 +1,5 @@
 # React Ecommerce Platform
 
-Mini-Projeto Avaliativo - Módulo 2.
-
 Plataforma de e-commerce desenvolvida com React, Vite e JavaScript, como parte do Projeto Avaliativo do Módulo 2 do curso de Desenvolvimento Front-End React — LAB365.
 
 ## Sobre o Projeto
