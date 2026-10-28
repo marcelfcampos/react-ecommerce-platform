@@ -1,10 +1,13 @@
-import { Link } from "react-router-dom";
-import { produtos } from "../data/produtos";
-import ItemCarrinho from "../components/ItemCarrinho";
-import ResumoCompra from "../components/ResumoCompra";
-import logo from "../assets/img/logo.svg";
+
+import { Link } from 'react-router-dom'
+import { useCarrinho } from '../context/CarrinhoContext'
+import ItemCarrinho from '../components/ItemCarrinho'
+import ResumoCompra from '../components/ResumoCompra'
+import logo from '../assets/img/logo.svg'
 
 function Carrinho() {
+  const { itens } = useCarrinho()
+
   return (
     <main className="page">
       <div className="container">
@@ -20,27 +23,40 @@ function Carrinho() {
           </div>
         </header>
 
-        <section className="checkout-layout">
-          <div className="products-list" aria-label="Produtos do carrinho">
-            {produtos.map((produto) => (
-              <ItemCarrinho key={produto.id} produto={produto} />
-            ))}
-          </div>
-
-          <div>
-            <ResumoCompra produtos={produtos} />
-
+        {itens.length === 0 ? (
+          <section className="empty-cart">
+            <h2>Seu carrinho está vazio</h2>
+            <p>Adicione produtos ao carrinho para continuar sua compra.</p>
             <Link
-              className="button button--primary button--full"
-              to="/pagamento"
+              className="button button--primary"
+              to="/produtos"
             >
-              Finalizar compra
+              Ver produtos
             </Link>
-          </div>
-        </section>
+          </section>
+        ) : (
+          <section className="checkout-layout">
+            <div className="products-list" aria-label="Produtos do carrinho">
+              {itens.map((produto) => (
+                <ItemCarrinho key={produto.id} produto={produto} />
+              ))}
+            </div>
+
+            <div>
+              <ResumoCompra />
+
+              <Link
+                className="button button--primary button--full"
+                to="/pagamento"
+              >
+                Finalizar compra
+              </Link>
+            </div>
+          </section>
+        )}
       </div>
     </main>
-  );
+  )
 }
 
-export default Carrinho;
+export default Carrinho
