@@ -8,9 +8,9 @@ function Layout() {
     <div className="app-layout">
       <Header />
 
-      <div className="app-layout__content">
+      <main className="app-layout__content">
         <Outlet />
-      </div>
+      </main>
 
       <Footer />
     </div>

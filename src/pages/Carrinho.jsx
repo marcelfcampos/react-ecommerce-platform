@@ -3,7 +3,6 @@ import { Link } from 'react-router-dom'
 import { useCarrinho } from '../context/CarrinhoContext'
 import ItemCarrinho from '../components/ItemCarrinho'
 import ResumoCompra from '../components/ResumoCompra'
-import logo from '../assets/img/logo.svg'
 
 function Carrinho() {
   const { itens } = useCarrinho()
@@ -12,7 +11,6 @@ function Carrinho() {
     <main className="page">
       <div className="container">
         <header className="header">
-          <img className="logo" src={logo} alt="Checkout React" />
 
           <div>
             <p className="eyebrow">CHECKOUT</p>

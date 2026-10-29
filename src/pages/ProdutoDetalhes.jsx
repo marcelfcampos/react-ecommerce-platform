@@ -102,14 +102,16 @@ function ProdutoDetalhes() {
               </button>
             )}
 
-            {mensagem && (
-              <p role="status" aria-live="polite">
-                {mensagem}
-              </p>
-            )}
+            <p
+              className="produto-detalhes__mensagem"
+              role="status"
+              aria-live="polite"
+            >
+              {mensagem || '\u00a0'}
+            </p>
 
             <p>
-              <Link to="/carrinho">Ver carrinho</Link>
+              <Link to="/carrinho" className="produto-detalhes__link-carrinho">Ver carrinho</Link>
             </p>
           </div>
         </section>
