@@ -1,210 +1,331 @@
-# Checkout React
+# React Ecommerce Platform
 
-Mini-Projeto Avaliativo - Módulo 2.
-
-O checkout-react é uma aplicação de checkout desenvolvida com React e Vite, simulando a experiência de finalização de uma compra em uma loja virtual.
+Plataforma de e-commerce desenvolvida com React, JavaScript e Vite, como parte do Projeto Avaliativo do Módulo 2 do curso de Desenvolvimento Front-End React — LAB365.
 
 ## Sobre o Projeto
-A aplicação utiliza um carrinho fixo representado por um array de produtos e componentes reutilizáveis para exibição dos itens, quantidades, subtotais e valor total da compra. O usuário pode navegar entre as etapas do checkout por meio do React Router.
 
-O pagamento é realizado por meio de um formulário construído com React Hook Form e Zod, com validação dos dados informados. Após o envio, o pagamento é simulado de forma assíncrona no navegador, exibindo o estado de processamento e direcionando o usuário para uma tela de sucesso ou falha conforme a regra de segurança definida no projeto.
+O **React Ecommerce Platform** é uma aplicação web de comércio eletrônico desenvolvida para oferecer uma experiência de compra simples, intuitiva e responsiva.
 
-O projeto também conta com tratamento de estados, eventos, validações, navegação entre páginas, acessibilidade básica, layout responsivo e estilização em CSS.
+O projeto contempla um catálogo dinâmico de produtos, busca, visualização de detalhes, gerenciamento de carrinho e fluxo de pagamento simulado.
 
-## Funcionalidades do Projeto
-- Exibição do carrinho com produtos, quantidades, subtotais e total.
-- Formulário de pagamento com validação usando React Hook Form e Zod.
-- Simulação de pagamento assíncrona com mensagem de processamento.
-- Tela de pagamento aprovado.
-- Tela de falha para tentativa de golpe.
-- Navegação entre as etapas com React Router.
-- Interface responsiva e com acessibilidade básica.
-- Estilização utilizando CSS.
+A aplicação utiliza React para construção da interface, Context API para gerenciamento global do carrinho, React Router DOM para navegação e JSON Server para disponibilização dos dados por meio de uma API REST simulada.
 
-## Tecnologias Utilizadas
+## Objetivos
 
-- React
-- Vite
-- React Router
-- React Hook Form
-- Zod
-- @hookform/resolvers
-- CSS responsivo
+- Desenvolver uma aplicação de e-commerce utilizando React.
+- Consumir dados de produtos por meio de uma API simulada.
+- Implementar gerenciamento global de estado com Context API.
+- Desenvolver navegação com React Router DOM.
+- Implementar formulários com validação.
+- Aplicar boas práticas de componentização e reutilização de código.
+- Desenvolver uma interface responsiva.
+- Implementar testes automatizados para regras de negócio.
 
+## Tecnologias Utilizadas e Finalidade
 
-## Conceitos Aplicados
-- Componentes funcionais e reutilizáveis
-- JSX e Props
-- useState e gerenciamento de estado
-- Eventos e formulários
-- React Hook Form e Zod
-- React Router
-- Arrays, objetos e funções
-- map() e key para listas
-- Hooks e custom hook
-- Validação de dados
-- Simulação assíncrona
+- React 19: Construção da interface
+- JavaScript: Lógica da aplicação
+- Vite: Ambiente de desenvolvimento e build
+- React Router DOM: Navegação e gerenciamento de rotas
+- Context API: Gerenciamento global do carrinho
+- React Hook Form: Gerenciamento de formulários
+- Zod: Validação de dados
 
-## Interface
+- JSON Server: Simulação de API REST
+- CSS: Estilização e responsividade
+- PropTypes: Validação de propriedades dos componentes
+- Vitest: Testes automatizados
 
-- Layout moderno e simples para checkout
-- Logo e identidade visual própria
-- Cards para produtos, resumo e pagamento
-- Formulário organizado e responsivo
-- Feedback visual durante o processamento
-- Telas distintas para sucesso e falha
-- Design adaptado para desktop e dispositivos móveis
-- Acessibilidade e foco em usabilidade
-- Estilização com CSS
+## Funcionalidades Implementadas
 
+### Catálogo de produtos
+
+- Listagem dinâmica de produtos por meio da API.
+- Exibição de nome, descrição, categoria, preço e imagem.
+- Busca de produtos pelo nome.
+- Busca sem distinção entre letras maiúsculas e minúsculas.
+- Visualização individual dos produtos.
+- Tratamento de carregamento, erros e resultados não encontrados.
+- Identificação de produtos sem estoque.
+
+### Carrinho de compras
+
+- Adição de produtos ao carrinho.
+- Incremento automático da quantidade de produtos já adicionados.
+- Controle de quantidade respeitando o estoque disponível.
+- Atualização e remoção de itens.
+- Cálculo automático de subtotais e valor total.
+- Exibição da quantidade de itens no cabeçalho.
+- Gerenciamento global dos dados por meio da Context API.
+
+### Pagamento
+
+- Formulário com validação utilizando React Hook Form e Zod.
+- Validação do nome do titular.
+- Validação do número do cartão com 16 dígitos.
+- Validação da validade do cartão.
+- Validação do código de segurança (CVV).
+- Exibição do valor total da compra.
+- Simulação do processamento do pagamento.
+- Página de confirmação para pagamentos aprovados.
+- Página de recusa para pagamentos não aprovados.
+- Proteção da rota de pagamento quando o carrinho está vazio.
+
+**Observação:** o pagamento é simulado para fins acadêmicos. Não existe integração com operadoras ou gateways financeiros.
+
+Na simulação, cartões com 16 dígitos idênticos são recusados, exibindo a mensagem "tentativa de golpe". Os demais números de cartão que passam pela validação do formulário são aprovados pela regra simulada.
+
+### Interface e navegação
+
+- Cabeçalho e rodapé compartilhados.
+- Navegação entre as páginas.
+- Página de erro 404 para rotas inexistentes.
+- Layout responsivo para diferentes dispositivos.
+- Interface organizada e adaptável a celulares, tablets e desktops.
 
 ## Estrutura do Projeto
 
 ```
-checkout-react/
-├── package.json                    # dependências e scripts do Vite
-├── vite.config.js                  # configuração do Vite
-├── README.md                       # documentação e instruções de execução
-└── src/
-    ├── main.jsx                    # ponto de entrada da aplicação
-    ├── App.jsx                     # configuração das quatro rotas
-    ├── pages/
-    │   ├── Carrinho.jsx            # produtos, subtotais e total da compra
-    │   ├── Pagamento.jsx           # formulário com React Hook Form e Zod
-    │   ├── Sucesso.jsx             # confirmação da compra
-    │   └── Falha.jsx               # mensagem "tentativa de golpe"
-    ├── components/
-    │   ├── ItemCarrinho.jsx        # exibição de um produto via props
-    │   └── ResumoCompra.jsx        # resumo dos valores da compra
-    ├── hooks/
-    │   └── usePagamento.js         # estado e processamento da compra simulada
-    ├── utils/
-    │   └── pagamento.js —          # regra que identifica dígitos todos iguais
-    ├── data/
-    │   └── produtos.js —           # array fixo de produtos
-    └── assets/
-        ├── styles/
-        │   └── index.css           # estilos e responsividade
-        └── img/
-            └── logo.svg            # identidade visual da loja
+react-ecommerce-platform/
+│
+├── public/
+│   └── img/
+│       ├── teclado.avif
+│       ├── mouse.avif
+│       ├── headset-aw.avif
+│       ├── monitor.avif
+│       ├── webcam.avif
+│       ├── caixa-som.avif
+│       ├── ssd.png
+│       ├── notebook.avif
+│       ├── microfone-usb.avif
+│       ├── mouse-pad.png
+│       ├── suporte-monitor.avif
+│       └── hub-usb.avif
+│
+├── src/
+│   ├── assets/
+│   │   ├── img/
+│   │   │   ├── logo.svg
+│   │   │   └── preview.png
+│   │   └── styles/
+│   │       └── index.css
+│   │
+│   ├── components/
+│   │   ├── Footer.jsx
+│   │   ├── Header.jsx
+│   │   ├── ItemCarrinho.jsx
+│   │   ├── Layout.jsx
+│   │   ├── ProdutoCard.jsx
+│   │   └── ResumoCompra.jsx
+│   │
+│   ├── context/
+│   │   └── CarrinhoContext.jsx
+│   │
+│   ├── data/
+│   │   └── produtos.js
+│   │
+│   ├── hooks/
+│   │   └── usePagamento.js
+│   │
+│   ├── pages/
+│   │   ├── Carrinho.jsx
+│   │   ├── Falha.jsx
+│   │   ├── NotFound.jsx
+│   │   ├── Pagamento.jsx
+│   │   ├── ProdutoDetalhes.jsx
+│   │   ├── Produtos.jsx
+│   │   └── Sucesso.jsx
+│   │
+│   ├── services/
+│   │   └── produtosService.js
+│   │
+│   ├── utils/
+│   │   ├── __tests__/
+│   │   │   ├── calcularResumoCarrinho.test.js
+│   │   │   ├── filtrarProdutos.test.js
+│   │   │   └── pagamento.test.js
+│   │   ├── calcularResumoCarrinho.js
+│   │   ├── filtrarProdutos.js
+│   │   └── pagamento.js
+│   │
+│   ├── App.jsx
+│   └── main.jsx
+│
+├── db.json
+├── index.html
+├── package.json
+├── package-lock.json
+├── vite.config.js
+└── README.md
 ```
 
+## Dados e API
 
+Os dados dos produtos estão armazenados no arquivo db.json, utilizando JSON Server para simular uma API REST.
 
+O catálogo contém:
 
+- 12 produtos cadastrados.
+- 6 categorias.
+- Informações de identificação, nome, descrição, preço, categoria, imagem e estoque.
 
-## Instalação
+### Endpoint principal:
+
+```bash
+http://localhost:3001/produtos
+```
+
+### Consulta de produto individual:
+
+```bash
+http://localhost:3001/produtos/1
+```
+
+## Como Executar o Projeto
+
+Pré-requisitos
+
+```bash
+- Node.js
+- npm
+```
+
+1. Clonar o repositório
+
+```bash
+git clone https://github.com/marcelfcampos/react-ecommerce-platform.git
+```
+
+2. Acessar a pasta do projeto
+
+```bash
+cd react-ecommerce-platform
+```
+
+3. Instalar as dependências
 
 ```bash
 npm install
+```
+
+4. Iniciar a API
+
+- Abra um terminal e execute:
+
+```bash
+npm run api
+```
+
+A API ficará disponível em:
+
+```bash
+http://localhost:3001
+```
+
+5. Iniciar a aplicação
+
+- Abra um segundo terminal, na pasta do projeto, e execute:
+
+```bash
 npm run dev
 ```
 
-Depois, abra o endereço exibido pelo Vite no navegador.
+A aplicação ficará disponível em:
 
-## Build
+```bash
+http://localhost:5173
+```
+
+**Importante:** mantenha os dois terminais abertos durante a utilização da aplicação.
+
+## Testes Automatizados
+
+O projeto utiliza Vitest para testar funções relacionadas às principais regras de negócio
+
+Os testes contemplam:
+
+- Filtragem de produtos.
+- Cálculo do resumo do carrinho.
+- Limpeza e validação dos números de cartão.
+- Simulação de aprovação e recusa de pagamentos.
+
+**Resultado da última execução:**
+
+- 3 arquivos de teste aprovados.
+- 13 testes aprovados.
+- Nenhuma falha.
+
+Para executar os testes:
+
+```bash
+npm test
+```
+
+Para executar em modo contínuo:
+
+```bash
+npm run test:watch
+```
+
+## Build de Produção
+
+Para gerar a versão de produção:
 
 ```bash
 npm run build
+```
+
+Para visualizar localmente a versão compilada:
+
+```bash
 npm run preview
 ```
 
-## Fluxo
+## Organização do Desenvolvimento
 
-- `/` — resumo do carrinho
-- `/pagamento` — formulário de pagamento
-- `/sucesso` — compra aprovada
-- `/falha` — tentativa de golpe
+O projeto utiliza Git e GitHub para controle de versão e organização do desenvolvimento.
 
-## Passo a passo na interface
+Branches utilizadas:
 
-1. **Carrinho:** o usuário visualiza os produtos, quantidades, subtotais e valor total.
+- main: versão estável do projeto.
+- develop: integração das funcionalidades.
+- feature/\*: branches destinadas à implementação de funcionalidades específicas.
 
-2. **Finalização:** clica em “Finalizar compra” para acessar o pagamento.
+Os commits seguem mensagens descritivas para identificar as alterações realizadas.
 
-3. **Pagamento:** preenche nome do titular, número do cartão, validade e CVV.
+## Melhorias Futuras
 
-4. **Validação:** o sistema verifica os dados antes de prosseguir.
+- Persistência dos dados do carrinho.
+- Filtros de produtos por categoria.
+- Ordenação de produtos por preço e nome.
+- Integração com um gateway real de pagamento.
+- Aprimoramentos de acessibilidade.
+- Evolução da experiência de navegação.
 
-5. **Processamento:** aparece “Processando compra...” enquanto a simulação é realizada.
+## Interface
 
-6. **Resultado:** o usuário é direcionado para a tela de compra aprovada ou tentativa de golpe.
+[![checkout-react - Interface checkout Front-End](public/img/ShopEasy.png)](https://react-ecommerce-platform-tau.vercel.app/produtos)
 
-7. **Navegação:** é possível retornar ao carrinho ou tentar o pagamento novamente.
+## Acessar aplicação — React Ecommerce Platform
 
-## Regra da simulação
-- O pagamento é realizado apenas no navegador, sem backend ou serviço de pagamento.
-- Cartões com 16 dígitos são considerados válidos para a simulação.
-- Se os 16 dígitos forem iguais, o pagamento é recusado e direcionado para a tela de falha.
-- Caso contrário, o pagamento é aprovado e direcionado para a tela de sucesso.
-- O processamento é simulado de forma assíncrona, exibindo “Processando compra...”.
-
-## checkout — Interface
-
-[![checkout-react - Interface checkout Front-End](src/assets/img/preview.png)](https://checkout-react-six.vercel.app/)
-
-
-## Demonstração: Projeto checkout-react
-
-🔗 [Vercel (Deploy)](https://checkout-react-six.vercel.app/)
+🔗 [Deploy (Vercel](https://react-ecommerce-platform-tau.vercel.app/produtos)
 
 ---
 
-## Estratégia de Branches Git
-
-O projeto utiliza uma estratégia simples de branches para organizar o desenvolvimento e manter a branch principal estável.
-
-* `develop` — branch principal de desenvolvimento e integração das funcionalidades.
-* `feature/*` — branches utilizadas para desenvolver funcionalidades específicas.
-* Após a conclusão de uma funcionalidade, as alterações são integradas à `develop`.
-* Commits são realizados de forma descritiva, identificando claramente as alterações feitas.
-
-
-
-
-### Features criadas
-
-* `feature/modelos-e-dados` — criação dos modelos e dados dos produtos do carrinho.
-* `feature/formulario-pagamento` — implementação do formulário de pagamento e suas validações.
-* `feature/readme` — criação e organização da documentação do projeto no README.
-
-
-
 ## Links do Projeto
 
-- 🔗 [Vercel (Deploy)](https://checkout-react-six.vercel.app/)
-- 🔗 [Repositório GitHub](https://github.com/marcelfcampos/checkout-react)
-- 🔗 [Trello (Kanban)](https://trello.com/invite/b/6aa718343ab60e9456f4273c/ATTI678e0daff6f5cbc5bb6c442bfee95c0705FA46B6/checkout-react)
+- 🔗 [GitHub (Repositório)](https://github.com/marcelfcampos/react-ecommerce-platform)
+
+- 🔗 [Trello (Kanban)](https://trello.com/invite/b/6ae4969af970e1946794c75d/ATTI49802ca56c6dec384700469285ba49db2DEA126A/react-ecommerce-platform)
+
+- 🔗 [Deploy (Vercel)](https://react-ecommerce-platform-tau.vercel.app/produtos)
 
 ## Redes Sociais
 
 - 🔗 [LinkedIn](https://www.linkedin.com/in/marcelfcampos/)
 - 🔗 [Instagram](https://www.instagram.com/arqmarcelcampos/)
 - 🔗 [GitHub](https://github.com/marcelfcampos)
-
-
-## Checklist Final de Entrega
-
-- ☑ Repositório privado no GitHub, com mentor/operação adicionados.
-- ☑ A aplicação React roda com os comandos documentados no README
-- ☑ Carrinho fixo com pelo menos três produtos, subtotais e total em reais
-- ☑ Quatro páginas com React Router: carrinho, pagamento, sucesso e falha
-- ☑ Formulário com React Hook Form e Zod, campos obrigatórios e erros de formato
-- ☑ Cartão com todos os dígitos iguais leva à falha com "tentativa de golpe"
-- ☑ Demais cartões com formato aceito levam à tela de sucesso
-- ☑ Processamento assíncrono com mensagem e botão desabilitado
-- ☑ Componentes reutilizáveis com props, lista com key, useState e custom hook
-- ☑ HTML semântico em JSX, rótulos, foco e feedback acessível
-- ☑ Responsivo mobile-first, testado no DevTools
-- ☑ Array local ou API; se houver API, carregamento, vazio e erro tratados
-- ☑ Código organizado em módulos e investigação com debugger relatada
-- ☑ Sem Context API, back-end ou pagamento real; dados fictícios do cartão sem persistência
-- ☑ Branches + commits descritivos (>=8) mergeados na main
-- ☑ Trello público com os cartões + link no README
-- ☑ README completo (5.2)
-- ☐ Vídeo (≤7 min) no Google Drive com permissão por link.
-- ☑ Links enviados no AVA antes do prazo
-
 
 ## Autor
 

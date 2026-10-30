@@ -1,4 +1,5 @@
-import { calcularTotalProdutos } from '../data/produtos'
+
+import { useCarrinho } from '../context/CarrinhoContext'
 
 function formatarMoeda(valor) {
   return valor.toLocaleString('pt-BR', {
@@ -7,13 +8,8 @@ function formatarMoeda(valor) {
   })
 }
 
-function ResumoCompra({ produtos }) {
-  const quantidadeTotal = produtos.reduce(
-    (total, produto) => total + produto.quantidade,
-    0
-  )
-
-  const total = calcularTotalProdutos(produtos)
+function ResumoCompra() {
+  const { quantidadeTotal, valorTotal } = useCarrinho()
 
   return (
     <aside className="summary-card" aria-label="Resumo da compra">
@@ -24,7 +20,7 @@ function ResumoCompra({ produtos }) {
 
       <div className="summary-row summary-row--total">
         <span>Total</span>
-        <strong>{formatarMoeda(total)}</strong>
+        <strong>{formatarMoeda(valorTotal)}</strong>
       </div>
     </aside>
   )
