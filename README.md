@@ -305,21 +305,21 @@ Os commits seguem mensagens descritivas para identificar as alterações realiza
 
 ## Interface
 
-[![checkout-react - Interface checkout Front-End](public/img/ShopEasy.png)](https://checkout-react-six.vercel.app/)
+[![checkout-react - Interface checkout Front-End](public/img/ShopEasy.png)](https://react-ecommerce-platform-tau.vercel.app/produtos)
 
 ## Acessar aplicação — React Ecommerce Platform
 
-🔗 [Vercel (Deploy)](https://checkout-react-six.vercel.app/)
+🔗 [Deploy (Vercel](https://react-ecommerce-platform-tau.vercel.app/produtos)
 
 ---
 
 ## Links do Projeto
 
-- 🔗 [GitHub](https://github.com/marcelfcampos/react-ecommerce-platform)
+- 🔗 [GitHub (Repositório)](https://github.com/marcelfcampos/react-ecommerce-platform)
 
-- 🔗 [Trello (Kanban)](https://trello.com/invite/b/6aa718343ab60e9456f4273c/ATTI678e0daff6f5cbc5bb6c442bfee95c0705FA46B6/checkout-react)
+- 🔗 [Trello (Kanban)](https://trello.com/invite/b/6ae4969af970e1946794c75d/ATTI49802ca56c6dec384700469285ba49db2DEA126A/react-ecommerce-platform)
 
-- 🔗 [Deploy (Vercel)](https://checkout-react-six.vercel.app/)
+- 🔗 [Deploy (Vercel)](https://react-ecommerce-platform-tau.vercel.app/produtos)
 
 ## Redes Sociais
 

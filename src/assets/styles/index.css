@@ -857,3 +857,13 @@ input:focus-visible,
   font-size: 0.9rem;
   color: #25834a;
 }
+
+.order-items {
+  list-style: none;
+  padding-left: 0;
+  margin-left: 0;
+}
+
+.order-items li {
+  list-style: none;
+}
